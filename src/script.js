@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import GUI from "lil-gui";
-import vertexShader from "./water/vertex.glsl";
-import fragmentShader from "./water/fragment.glsl";
+import vertexShader from "./shaders/water/vertex.glsl";
+import fragmentShader from "./shaders/water/fragment.glsl";
 /**
  * Base
  */
@@ -156,7 +156,7 @@ const camera = new THREE.PerspectiveCamera(
 	75,
 	sizes.width / sizes.height,
 	0.1,
-	100
+	100,
 );
 camera.position.set(1.75, 1.4, 1.75);
 scene.add(camera);
