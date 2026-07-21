@@ -15,17 +15,24 @@ const canvas = document.querySelector("canvas.webgl");
 
 // Scene
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x262837);
+// scene.background = new THREE.Color(0x262837);
+
+// Axes helper
+// const axesHelper = new THREE.AxesHelper();
+// axesHelper.position.y += 0.25;
+// scene.add(axesHelper);
 
 /**
  * Water
  */
 // Geometry
 const waterGeometry = new THREE.RingGeometry(0, 2, 512, 512);
+waterGeometry.deleteAttribute("normal");
+waterGeometry.deleteAttribute("uv");
 
 // Color
-debugObject.depthColor = "#186691";
-debugObject.surfaceColor = "#9bd8ff";
+debugObject.depthColor = "#ff4000";
+debugObject.surfaceColor = "#151c37";
 
 // Material
 const waterMaterial = new THREE.ShaderMaterial({
@@ -43,8 +50,8 @@ const waterMaterial = new THREE.ShaderMaterial({
 
 		uDepthColor: { value: new THREE.Color(debugObject.depthColor) },
 		uSurfaceColor: { value: new THREE.Color(debugObject.surfaceColor) },
-		uColorOffset: { value: 0.25 },
-		uColorMultiplier: { value: 2.5 },
+		uColorOffset: { value: 0.925 },
+		uColorMultiplier: { value: 1 },
 
 		uSmallWavesElevation: { value: 0.15 },
 		uSmallWavesFrequency: { value: 3.0 },
@@ -171,6 +178,7 @@ controls.enableDamping = true;
 const renderer = new THREE.WebGLRenderer({
 	canvas: canvas,
 });
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.setSize(sizes.width, sizes.height);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
