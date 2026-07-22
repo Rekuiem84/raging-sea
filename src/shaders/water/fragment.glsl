@@ -22,13 +22,13 @@ void main(){
   vec3 light = vec3(0.0);
   light += pointLight(
     vec3(1.0), // Color
-    10.0,  // Intensity
+    8.0,  // Intensity
     normal,
-    vec3(0.0, 1.5, 0.0), // Position
+    vec3(0.0, 0.5, 0.0), // Position
     viewDirection,
-    30.0, // Specular
+    10.0, // Specular
     vPosition,
-    0.5
+    0.6
   );
   color *= light;
 

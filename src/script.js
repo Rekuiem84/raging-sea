@@ -34,6 +34,9 @@ waterGeometry.deleteAttribute("uv");
 debugObject.depthColor = "#ff4000";
 debugObject.surfaceColor = "#151c37";
 
+debugObject.surfaceColor = "#9bd8ff";
+debugObject.depthColor = "#186691";
+
 // Material
 const waterMaterial = new THREE.ShaderMaterial({
 	vertexShader: vertexShader,
@@ -46,17 +49,17 @@ const waterMaterial = new THREE.ShaderMaterial({
 
 		uBigWavesElevation: { value: 0.2 },
 		uBigWavesFrequency: { value: new THREE.Vector2(4, 1.5) },
-		uBigWavesSpeed: { value: 0.75 },
+		uBigWavesSpeed: { value: 1 },
 
 		uDepthColor: { value: new THREE.Color(debugObject.depthColor) },
 		uSurfaceColor: { value: new THREE.Color(debugObject.surfaceColor) },
-		uColorOffset: { value: 0.925 },
+		uColorOffset: { value: 0.25 },
 		uColorMultiplier: { value: 1 },
 
-		uSmallWavesElevation: { value: 0.15 },
-		uSmallWavesFrequency: { value: 3.0 },
-		uSmallWavesSpeed: { value: 0.8 },
-		uSmallIterations: { value: 4 },
+		uSmallWavesElevation: { value: 0.1 },
+		uSmallWavesFrequency: { value: 2 },
+		uSmallWavesSpeed: { value: 0.2 },
+		uSmallIterations: { value: 3 },
 	},
 });
 
