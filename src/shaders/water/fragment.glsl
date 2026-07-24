@@ -3,6 +3,12 @@ uniform vec3 uSurfaceColor;
 uniform float uColorOffset;
 uniform float uColorMultiplier;
 
+uniform bool uEnableLight;
+uniform vec3 uLightColor;
+uniform float uLightIntensity;
+uniform float uLightSpecular;
+uniform float uLightDecay;
+
 varying float vElevation;
 varying vec3 vNormal;
 varying vec3 vPosition;
@@ -21,16 +27,18 @@ void main(){
   // Light
   vec3 light = vec3(0.0);
   light += pointLight(
-    vec3(1.0), // Color
-    8.0,  // Intensity
+    uLightColor, // Color
+    uLightIntensity,  // Intensity
     normal,
-    vec3(0.0, 0.5, 0.0), // Position
+    vec3(0.0, 1.0, 0.0), // Position
     viewDirection,
-    10.0, // Specular
+    uLightSpecular, // Specular
     vPosition,
-    0.6
+    uLightDecay // Decay
   );
-  color *= light;
+  if (uEnableLight) {
+    color *= light;
+  }
 
   // Final color
   gl_FragColor = vec4(color, 1.0);

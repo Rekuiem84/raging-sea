@@ -7,6 +7,7 @@ uniform float uSmallWavesElevation;
 uniform float uSmallWavesFrequency;
 uniform float uSmallWavesSpeed;
 uniform float uSmallIterations;
+uniform float uShift;
 
 varying float vElevation;
 varying vec3 vNormal;
@@ -29,9 +30,8 @@ float waveElevation(vec3 position){
 void main(){
   vec4 modelPosition = modelMatrix * vec4(position, 1.0);
   
-  float shift = 0.01;
-  vec3 modelPositionA = modelPosition.xyz + vec3(shift, 0.0, 0.0);
-  vec3 modelPositionB = modelPosition.xyz + vec3(0.0, 0.0, - shift);
+  vec3 modelPositionA = modelPosition.xyz + vec3(uShift, 0.0, 0.0);
+  vec3 modelPositionB = modelPosition.xyz + vec3(0.0, 0.0, -uShift);
 
   // Elevation
   float elevation = waveElevation(modelPosition.xyz);

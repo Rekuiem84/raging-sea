@@ -1,8 +1,14 @@
 # 🌊 Three.js – Simulateur de mer agitée
 
-Une scène 3D interactive représentant la surface d'une mer agitée, réalisée avec [Three.js](https://threejs.org/) et des shaders personnalisés. Projet inspiré du parcours Three.js Journey par Bruno Simon.
+Une scène 3D interactive représentant la surface d'une mer agitée, et réagissant à une source de lumière, réalisée avec [Three.js](https://threejs.org/) et des shaders GLSL personnalisés. Projet inspiré du parcours Three.js Journey par Bruno Simon.
 
-<img src="./docs/scene.png" alt="Aperçu de la mer 3D" width="480"/>
+<img src="./docs/scene-light.png" alt="Aperçu de la mer 3D" width="480"/>
+
+Rendu avec lumière
+
+<img src="./docs/scene-nolight.png" alt="Aperçu de la mer 3D" width="480"/>
+
+Rendu sans lumière
 
 ## 🚀 Démo
 
@@ -10,11 +16,13 @@ Une scène 3D interactive représentant la surface d'une mer agitée, réalisée
 
 ## ✨ Fonctionnalités
 
-- Surface d’eau animée avec des grandes et petites vagues (shader GLSL)
-- Contrôle en temps réel des paramètres des vagues via une interface de debug
-- Couleurs de profondeur et de surface ajustables
+- Surface d’eau animée entièrement calculée côté GPU avec grandes vagues sinusoïdales et petites vagues procédurales (via bruit de Perlin)
+- Normales reconstruites dans le vertex shader pour générer un éclairage sur la surface
+- Contrôle en temps réel via `lil-gui` pour ajuster les vagues, les couleurs et les paramètres de lumière
+- Couleurs de surface et de profondeur configurables, avec contrôle du mélange entre les deux
+- Système d’éclairage paramétable dans le shader avec couleur, intensité, spéculaire et atténuation
 - Caméra libre (OrbitControls)
-- Simulation réaliste des mouvements de l’eau, modélisés par des fonctions sinusoïdales enrichies d’un bruit de Perlin
+- Option pour geler le temps
 
 ## 🛠️ Installation & Lancement
 
@@ -48,22 +56,72 @@ Les fichiers optimisés seront générés dans le dossier `dist/`.
 ## 📁 Structure du projet
 
 ```
-├── src/           # Fichiers sources
+├── src/
+│   ├── script.js
 │   └── shaders/
+│       ├── includes/
+│       │   ├── ambientLight.glsl
+│       │   ├── directionalLight.glsl
+│       │   ├── perlinClassic3D.glsl
+│       │   └── pointLight.glsl
 │       └── water/
 │           ├── fragment.glsl
 │           └── vertex.glsl
-├── dist/          # Fichiers générés pour la production
-├── package.json   # Dépendances et scripts
-└── vite.config.js # Configuration Vite
 ```
 
-## 🎛️ Paramètres ajustables (menu debug)
+## 🎛️ Paramètres ajustables (via le menu debug)
 
-- Élévation, fréquence et vitesse des grandes vagues
-- Élévation, fréquence, vitesse et nombre d'itérations des petites vagues
-- Couleur de surface et de profondeur de l'eau
-- Contrôle du calcul de la position des couleurs
+### Grandes vagues
+
+- `Big Waves Elevation` : amplitude globale des grandes vagues
+- `Big Waves Frequency X` / `Big Waves Frequency Y` : fréquence des vagues sur les axes X et Z
+- `Big Waves Speed` : vitesse de déplacement des grandes vagues
+
+### Petites vagues
+
+- `Small Waves Elevation` : intensité des petites ondulations procédurales
+- `Small Waves Frequency` : fréquence du bruit appliqué à la surface
+- `Small Waves Speed` : vitesse de variation du bruit
+- `Small Waves Iterations` : nombre d’itérations utilisées pour cumuler les détails fins
+
+### Couleur
+
+- `Color Offset` : décalage utilisé pour calculer le mélange entre profondeur et surface
+- `Color Multiplier` : intensité du mélange des couleurs
+- `surfaceColor` : couleur de surface de l’eau
+- `depthColor` : couleur de profondeur
+
+### Lumière
+
+- `Shift` : distance utilisée pour recalculer les normales entre deux points dans le vertex shader
+- `Show Light` : active ou désactive l’éclairage dans le shader
+- `Light Color` : couleur de la lumière
+- `Light Intensity` : intensité de la lumière
+- `Light Specular` : force du reflet spéculaire
+- `Light Decay` : distance d'atténuation appliquée à la lumière
+
+### Animation
+
+- `Freeze Time` : met l’animation en pause tout en conservant l’état courant de la scène
+
+## 🧪 Shaders
+
+### Vertex shader
+
+- Déforme la géométrie selon les grandes et petites vagues
+- Recalcule les normales à partir de deux échantillons décalés (`Shift`) pour alimenter l’éclairage
+- Transmet au fragment shader la position, la normale et l’élévation du sommet
+
+### Fragment shader
+
+- Mélange les couleurs `uDepthColor` et `uSurfaceColor` selon l’élévation
+- Calcule l’éclairage de la surface avec un modèle personnalisé incluant couleur, intensité, spéculaire et decay
+
+### Includes
+
+- `perlinClassic3D.glsl` : bruit de Perlin 3D utilisé pour les petites vagues
+- `pointLight.glsl` : fonction de lumière ponctuelle utilisée par le fragment shader
+- `ambientLight.glsl` et `directionalLight.glsl` : inclusions disponibles pour faire évoluer le système d’éclairage
 
 ## 🔗 Mes autres projets Three.js
 
